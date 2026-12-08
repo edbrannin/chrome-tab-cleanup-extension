@@ -141,6 +141,7 @@ export const scanTabs = async (
 
     const cleanedLink = linkCleaner.clean(url).toString();
     const isCleanLink = cleanedLink === url;
+    const hostname = URL.parse(url)?.hostname;
 
     result.push({
       tab,
@@ -149,11 +150,13 @@ export const scanTabs = async (
       id: tab.id,
       title,
       url,
+      hostname,
       isDiscarded,
       isInternal,
       dirty,
       isCleanLink,
       cleanedLink,
+      lastAccessed: new Date(tab.lastAccessed).toISOString(),
     })
     onTabProgress?.(result.length);
   }

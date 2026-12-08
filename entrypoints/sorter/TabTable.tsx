@@ -47,6 +47,7 @@ const TabTable: FC<TabTableProps> = ({ tabs, onCloseTab, onOpenTab }) => {
             <th className="title">Title</th>
             <th className="url">URL</th>
             <th>Discarded?</th>
+            <th>Last Accessed</th>
             {/* <th>Dirty?</th> */}
           </tr>
         </thead>
@@ -70,6 +71,7 @@ const TabTable: FC<TabTableProps> = ({ tabs, onCloseTab, onOpenTab }) => {
                   )}
                 </td>
                 <td>{tab.isDiscarded && "discarded"}</td>
+                <td>{tab.lastAccessed}</td>
                 {/* <td>{tab.dirty}</td> */}
                 <td>
                   <button onClick={() => onCloseTab(tab)}>Close</button>

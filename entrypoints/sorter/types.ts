@@ -16,11 +16,13 @@ export type TabResult = {
   windowId: number;
   title?: string;
   url?: string;
+  hostname?: string;
   isDiscarded: Boolean;
   isInternal: Boolean;
   dirty: Dirty;
   cleanedLink: string;
   isCleanLink: Boolean;
+  lastAccessed: string;
 }
 
 export type ValueCallback<I, O=void> = (input: I) => O;
