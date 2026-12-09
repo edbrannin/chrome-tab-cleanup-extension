@@ -14,7 +14,7 @@ const hasUnsavedFormInput = () => {
     if (typeAttr === 'hidden' || typeAttr === 'submit' || typeAttr === 'button') {
       continue;
     }
-    
+
     const checkedAttr = el.getAttribute('checked')
     const defaultCheckedCheckedAttr = el.getAttribute('defaultChecked')
     // Check checkboxes/radios against their initial HTML state
@@ -163,4 +163,3 @@ export const scanTabs = async (
 
   return result;
 };
-
