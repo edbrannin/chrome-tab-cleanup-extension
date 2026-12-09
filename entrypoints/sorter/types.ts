@@ -23,7 +23,11 @@ export type TabResult = {
   cleanedLink: string;
   isCleanLink: Boolean;
   lastAccessed: string;
-}
+  audible: boolean;
+  pinned: boolean;
+  frozen: boolean;
+  incognito: boolean;
+};
 
 export type ValueCallback<I, O=void> = (input: I) => O;
 export type TabCallback<O=void> = ValueCallback<TabResult, O>

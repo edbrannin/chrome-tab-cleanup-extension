@@ -160,6 +160,10 @@ export const scanTabs = async (
       isCleanLink,
       cleanedLink,
       lastAccessed: formatRelative(tab.lastAccessed, now),
+      audible: tab.audible,
+      pinned: tab.pinned,
+      frozen: tab.frozen,
+      incognito: tab.incognito,
     })
     onTabProgress?.(result.length);
   }
