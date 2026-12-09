@@ -1,4 +1,5 @@
 import { browser } from 'wxt/browser';
+import { formatRelative } from 'date-fns'
 
 import type { Tab, TabResult, ValueCallback } from './types'
 import { Dirty } from './types'
@@ -121,6 +122,8 @@ export const scanTabs = async (
 
   onTabCount?.(tabs.length);
 
+  const now = new Date();
+
   for (const tab of tabs) {
     // Normalize URL (customize this if you want to ignore #hashes or ?query params)
     const url = tab.url || '';
@@ -156,7 +159,7 @@ export const scanTabs = async (
       dirty,
       isCleanLink,
       cleanedLink,
-      lastAccessed: new Date(tab.lastAccessed).toISOString(),
+      lastAccessed: formatRelative(tab.lastAccessed, now),
     })
     onTabProgress?.(result.length);
   }
